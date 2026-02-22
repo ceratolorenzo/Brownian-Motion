@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moto Browniano - Lorenzo Cerato</title>
+    <link rel="icon" type="image/x-icon" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="inp">
+                <label for="input">Angolo</label>
+                <input type="number" id="angle" min="2" max="360" step="1" value="4">
+            </div>
+            <div class="inp">
+                <label for="input">Step:</label>
+                <input type="number" id="step" min="1" max="50" step="1" value="8">
+            </div>
+            <div class="inp">
+                <label for="input">Temperatura (K):</label>
+                <input type="number" id="speed" min="0" max="400" step="20" value="40">
+            </div>
+            <div class="inp">
+                <label for="input">Particelle:</label>
+                <input type="number" id="particle" min="0" max="1000" step="1" value="1">
+            </div>
+        </div>
+        <div class="inp atom">
+            <button id="default">Default</button>
+            <button id="atom">Atomo</button>
+            <button id="random"><i class="fa-solid fa-dice-five"></i></button>
+            <hr style="margin: 0 10px 0 3px; opacity: 0.5;">
+            <button id="pause"><i class="fa-solid fa-pause" id="pause-icon"></i></button>
+            <button id="reload"><i class="fa-solid fa-rotate-right"></i></button>
+            <hr style="margin: 0 10px 0 3px; opacity: 0.5;">
+            <button id="open-info"><i class="fa-solid fa-info"></i></button>
+            <button id="open-quests"><i class="fa-solid fa-question"></i></button>
+            <hr style="margin: 0 10px 0 3px; opacity: 0.5;">
+            <select id="render" name="render">
+                <option value="point">Punto</option>
+                <option value="line" selected>Traiettoria</option>
+              </select>
+        </div>
+    </div>
+    <div class="info">
+        <h1>Info</h1>
+        <h3>Cos'è il moto browniano?</h3>
+        <p>Il moto browniano è il movimento disordinato di tutte le particelle che sono sufficientemente piccole da essere sottoposte a una forza di gravità trascurabile. Il fenomeno fu scoperto agli inizi dell'Ottocento dal botanico scozzese <span>Robert Brown</span>, e modellizzato nel 1905 da <span>Albert Einstein</span>. Se ti interessa approfondire <a href="https://it.wikipedia.org/wiki/Moto_browniano" target="_blank">vai qui</a>.</p>
+        <h3>Come funziona?</h3>
+        <p>Il moto browniano è il movimento caotico delle particelle sospese in un fluido. L'agitazione costante, generata dagli urti delle molecole circostanti, induce un moto irregolare delle particelle in sospensione apparentemente casuale.
+            Questa app simula il moto browniano con una passeggiata casuale bidimensionale.
+            Per passeggiata casuale si intende una serie di passi in direzioni casuali presi dalla particella. La scelta della direzione dipende dal numero di direzioni disponibili, che corrisponde al parametro “angolo”.
+            Per la simulazione vengono presi in considerazione alcuni parametri che vanno fissati prima di avviare l’applicazione. Essi sono l'angolo, il passo (lo step) e la temperatura.
+            L'angolo, come detto prima, fissa i vincoli di movimento di una pedina che simula una particella in moto in un reticolo di data geometria. Il passo indica la lunghezza di ogni passo della pedina. Il passo è un fattore di scala per rendere più evidente la passeggiata.
+            La temperatura indica invece la velocità con cui i movimenti della particella vengono fatti. Più alta è la temperatura, più la particella compierà movimenti in un determinato arco di tempo.
+        </p>
+        <h3>Come si usa l'applicazione?</h3>
+        <p>Si fissano dei valori per i parametri e il programma eseguirà il codice basandosi su quelli. La passeggiata prosegue finché il programma non viene riavviato o spento. La particella continua la sua passeggiata anche al di fuori dello schermo visibile e, chissà, una volta uscita forse potrebbe anche ritornare indietro!
+            Ogni volta che si riavvia l’applicazione la pedina ritorna al punto di partenza e la passeggiata ricomincia daccapo con i medesimi parametri.
+            Sono stati aggiunti due bottoni (Atomo e <i class="fa-solid fa-dice-five"></i>): il primo simula il comportamento di un atomo, che non ha restrizioni nel scegliere la direzione, è molto piccolo ed è a temperatura ambiente. Il secondo sceglie dei parametri totalmente casuali, e il risultato è a volte affascinante! Il parametro <i class="fa-solid fa-dice-five"></i> non ha alcun significato dal punto di vista fisico, è stato introdotto solamente per i più curiosi!
+            <br><i>Consiglio: Prova la modalità atomo con i punti, le particelle sembreranno farfalle! Prova anche a mettere in modalità traiettoria l'angolo a 360 e le particelle a 1000.</i>
+        </p>
+        <p style="font-size: 14px; opacity: 0.5; margin-bottom: 0;">Sito web creato da Lorenzo Cerato nel Novembre del 2023.</p>
+        <i class="fa-solid fa-xmark fa-lg" id="close-info"></i>
+    </div>
+    <div class="questions">
+        <h1 style="margin-bottom: 5px;">Domande</h1>
+        <h3 style="opacity: 0.4;">Vuoi approfondire meglio l'argomento? Rispondi a queste domande.</h3>
+        <ol>
+            <li>
+                <span>Se duplichi il valore dell'angolo, come cambieranno le traiettorie delle particelle? Pensa agli angoli 3 e 6 e agli angoli 4 e 8.</span>
+                <br>
+                <textarea name="txtarea" id="txt-0" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-0">CONTROLLA</button>
+            </li>
+            <li>
+                <span>Metti caso che un tuo amico assegni al valore angolo un numero a caso e ti chiedesse di indovinarlo, sarebbe più facile se lui avesse messo un angolo piccolo o grande?</span>
+                <br>
+                <textarea name="txt" id="txt-1" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-1">CONTROLLA</button>
+            </li>
+            <li>
+                <span>Se dimezzi il valore dello step, cosa accade alla traiettoria della particella?</span>
+                <br>
+                <textarea name="txt" id="txt-2" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-2">CONTROLLA</button>
+            </li>
+            <li>
+                <span>Cosa succede quando la temperatura raggiunge gli 0K?</span>
+                <br>
+                <textarea name="txt" id="txt-3" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-3">CONTROLLA</button>
+            </li>
+
+            <li>
+                <span>Che cosa succede al moto della particella se varia la temperatura?</span>
+                <br>
+                <textarea name="txt" id="txt-4" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-4">CONTROLLA</button>
+            </li>
+            <li>
+                <span>Come cambierebbe la simulazione se riducessi il valore dell'angolo a 2? Spiega perché succede quello che vedi.</span>
+                <br>
+                <textarea name="txt" id="txt-5" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-5">CONTROLLA</button>
+            </li>
+            <li>
+                <span>Cosa succederebbe se limitassi la particella ad un'area specifica invece di permetterle di muoversi in tutto lo spazio? Cioè che cosa pensi che potrebbe succedere una volta che la particella incontra un muro? Considera l’urto come elastico.</span>
+                <br>
+                <textarea name="txt" id="txt-6" cols="100" rows="2" placeholder="Rispondi qui..."></textarea>
+                <br>
+                <button id="btn-6">CONTROLLA</button>
+            </li>
+        </ol>
+        <p style="font-size: 14px; opacity: 0.5; margin-bottom: 0; margin-top: 50px;">Domande scritte con l'aiuto del professor Francesco Minosso.</p>
+        <i class="fa-solid fa-xmark fa-lg" id="close-quests"></i>
+    </div>
+    <!-- popup template -->
+    <!-- <div class="popup">
+        <div class="popup-question">
+            <h3>Che cosa succede al moto della particella se varia la temperatura?</h3>
+        </div>
+        <div class="popup-answer">
+            <div class="given">
+                <span>La tua risposta:</span>
+                Bla Bla Bla!
+            </div>
+            <hr>
+            <div class="correct">
+                <span>Risposta corretta:</span>
+                La traiettoria da 3 consente alla particella tre tipi di passi a 120° uno dall’altro, si forma un reticolo triangolare e l’aspetto della traiettoria dopo un po’ è la sovrapposizione di segmenti che danno l’idea di triangoli equilateri sovrapposti, anche se magari incompleti.
+                Con la traiettoria da 6 si formano delle figure esagonali, che sovrapponendosi tra loro danno l’impressione di formare dei triangoli. Il reticolo di moto però, cioè lo spazio di moto della particella, è pur sempre esagonale.
+                Con la traiettoria da 4, la particella si muove su un reticolo quadrato e con 8 su un reticolo ottagonale.
+            </div>
+        </div>
+        <i class="fa-solid fa-xmark fa-lg" id="close-popup"></i>
+    </div> -->
+    <div class="credits">© 2023 LORENZO CERATO</div>
+    <script src="https://kit.fontawesome.com/c78adda7aa.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.6.0/p5.min.js" integrity="sha512-3RlxD1bW34eFKPwj9gUXEWtdSMC59QqIqHnD8O/NoTwSJhgxRizdcFVQhUMFyTp5RwLTDL0Lbcqtl8b7bFAzog==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="particle.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
